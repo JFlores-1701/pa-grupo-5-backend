@@ -1,0 +1,492 @@
+{
+	"info": {
+		"_postman_id": "4564d252-7824-49fa-85f8-a87159b16495",
+		"name": "PA-GRUPO 5",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36266334"
+	},
+	"item": [
+		{
+			"name": "Listar",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/centros",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"centros"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Listar",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/centros",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"centros"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 01:32:31 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"codigo\": 1,\n        \"nombre\": \"Hospital Central Lima\",\n        \"tipo\": \"Hospital\",\n        \"calInfra\": 85,\n        \"calServicios\": 90,\n        \"tieneAmbulancia\": true\n    },\n    {\n        \"codigo\": 2,\n        \"nombre\": \"Clínica San Pedro\",\n        \"tipo\": \"Clínica\",\n        \"calInfra\": 70,\n        \"calServicios\": 80,\n        \"tieneAmbulancia\": false\n    },\n    {\n        \"codigo\": 3,\n        \"nombre\": \"Hospital Regional Norte\",\n        \"tipo\": \"Hospital\",\n        \"calInfra\": 60,\n        \"calServicios\": 75,\n        \"tieneAmbulancia\": true\n    },\n    {\n        \"codigo\": 4,\n        \"nombre\": \"Clínica Buen Vivir\",\n        \"tipo\": \"Clínica\",\n        \"calInfra\": 95,\n        \"calServicios\": 88,\n        \"tieneAmbulancia\": false\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Listar con calificación",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/centros/calificacion",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"centros",
+						"calificacion"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Listar con calificación",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/centros/calificacion",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"centros",
+								"calificacion"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 01:32:41 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"codigo\": 1,\n        \"nombre\": \"Hospital Central Lima\",\n        \"tipo\": \"Hospital\",\n        \"calInfra\": 85,\n        \"calServicios\": 90,\n        \"tieneAmbulancia\": true,\n        \"calificacion\": 88.25,\n        \"aprobado\": true\n    },\n    {\n        \"codigo\": 2,\n        \"nombre\": \"Clínica San Pedro\",\n        \"tipo\": \"Clínica\",\n        \"calInfra\": 70,\n        \"calServicios\": 80,\n        \"tieneAmbulancia\": false,\n        \"calificacion\": 76.5,\n        \"aprobado\": false\n    },\n    {\n        \"codigo\": 3,\n        \"nombre\": \"Hospital Regional Norte\",\n        \"tipo\": \"Hospital\",\n        \"calInfra\": 60,\n        \"calServicios\": 75,\n        \"tieneAmbulancia\": true,\n        \"calificacion\": 69.75,\n        \"aprobado\": false\n    },\n    {\n        \"codigo\": 4,\n        \"nombre\": \"Clínica Buen Vivir\",\n        \"tipo\": \"Clínica\",\n        \"calInfra\": 95,\n        \"calServicios\": 88,\n        \"tieneAmbulancia\": false,\n        \"calificacion\": 90.45,\n        \"aprobado\": true\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Listar por tipo",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/centros/tipo/:tipoCentro",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"centros",
+						"tipo",
+						":tipoCentro"
+					],
+					"variable": [
+						{
+							"key": "tipoCentro",
+							"value": "Clínica",
+							"description": "Hospital o Clínica"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Listar por tipo",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/centros/tipo/:tipoCentro",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"centros",
+								"tipo",
+								":tipoCentro"
+							],
+							"variable": [
+								{
+									"key": "tipoCentro",
+									"value": "Hospital",
+									"description": "Hospital o Clínica"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 01:33:27 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"codigo\": 1,\n        \"nombre\": \"Hospital Central Lima\",\n        \"tipo\": \"Hospital\",\n        \"calInfra\": 85,\n        \"calServicios\": 90,\n        \"tieneAmbulancia\": true\n    },\n    {\n        \"codigo\": 3,\n        \"nombre\": \"Hospital Regional Norte\",\n        \"tipo\": \"Hospital\",\n        \"calInfra\": 60,\n        \"calServicios\": 75,\n        \"tieneAmbulancia\": true\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Verificar aprobado",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/centros/:codigo/aprobado",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"centros",
+						":codigo",
+						"aprobado"
+					],
+					"variable": [
+						{
+							"key": "codigo",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Verificar aprobado",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/centros/:codigo/aprobado",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"centros",
+								":codigo",
+								"aprobado"
+							],
+							"variable": [
+								{
+									"key": "codigo",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "text/plain;charset=UTF-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "11"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 01:33:53 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "DESAPROBADO"
+				}
+			]
+		},
+		{
+			"name": "Actualizar nombre",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Hospital Central Lima (Actualizado)\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/centros/:codigo",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"centros",
+						":codigo"
+					],
+					"variable": [
+						{
+							"key": "codigo",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Actualizar nombre",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Hospital Central Lima (Actualizado)\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/centros/:codigo",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"centros",
+								":codigo"
+							],
+							"variable": [
+								{
+									"key": "codigo",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 01:34:05 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"codigo\": 1,\n    \"nombre\": \"Hospital Central Lima (Actualizado)\",\n    \"tipo\": \"Hospital\",\n    \"calInfra\": 85,\n    \"calServicios\": 90,\n    \"tieneAmbulancia\": true\n}"
+				}
+			]
+		},
+		{
+			"name": "Registrar",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"nombre\": \"Hospital Nuevo Registro\",\r\n        \"tipo\": \"Hospital\",\r\n        \"calInfra\": 90,\r\n        \"calServicios\": 80,\r\n        \"tieneAmbulancia\": false\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/centros",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"centros"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Registrar",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "    {\r\n        \"nombre\": \"Hospital Nuevo Registro\",\r\n        \"tipo\": \"Hospital\",\r\n        \"calInfra\": 90,\r\n        \"calServicios\": 80,\r\n        \"tieneAmbulancia\": false\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/centros",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"centros"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 04:14:58 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"codigo\": 5,\n    \"nombre\": \"Hospital Nuevo Registro\",\n    \"tipo\": \"Hospital\",\n    \"calInfra\": 90,\n    \"calServicios\": 80,\n    \"tieneAmbulancia\": false\n}"
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		}
+	]
+}
